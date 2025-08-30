@@ -1,0 +1,111 @@
+@startuml
+class Usuario {
+  - id : int
+  - nome : string
+  - email : string
+  - senha : string
+  - dataCadastro : date
+  - plano : Plano
+  + login()
+  + logout()
+  + atualizarPerfil()
+}
+
+class Admin {
+  - id : int
+  - nome : string
+  + adicionarMidia(m : Midia)
+  + removerMidia(m : Midia)
+}
+
+class Plano {
+  - id : int
+  - tipoPlano : string
+  - preco : float
+  - quantidadeTelas : int
+  - qualidadeVideo : string
+  + atualizarPreco()
+  + alterarPlano()
+}
+
+class Biblioteca {
+  - listaFavoritos : List<Midia>
+  - historicoAssistido : List<Midia>
+  + adicionarFavorito()
+  + removerFavorito()
+  + listarHistorico()
+}
+
+class Pagamento {
+  - id : int
+  - valor : float
+  - dataPagamento : date
+  - metodo : string
+  + processarPagamento()
+  + emitirRecibo()
+}
+
+class Transacoes {
+  - listaPagamentos : ArrayList<Pagamento>
+  + adicionarPagamento(p : Pagamento)
+  + listarPagamentos()
+}
+
+class Dispositivo {
+  - id : int
+  - tipo : string
+  - nome : string
+  - sistemaOperacional : string
+  + registrarDispositivo()
+  + desconectar()
+}
+
+class Midia {
+  - id : int
+  - titulo : string
+  - descricao : string
+  - genero : string
+  - anoLancamento : int
+  - classificacaoIndicativa : string
+  - idiomasDisponiveis : List<string>
+  + reproduzir()
+  + pausar()
+  + adicionarALista()
+}
+
+class Filme {
+  - duracao : int
+  + assistirTrailer()
+}
+
+class Serie {
+  - quantidadeTemporadas : int
+  + listarEpisodios()
+}
+
+class Episodio {
+  - id : int
+  - titulo : string
+  - numeroEpisodio : int
+  - duracao : int
+  + reproduzir()
+}
+
+class Catalogo {
+  - listaMidias : List<Midia>
+  + listarCatalogo()
+  + buscarPorTitulo(titulo : string)
+}
+
+Usuario --> Plano
+Usuario --> Biblioteca
+Usuario --> Dispositivo
+Usuario --> Transacoes
+Transacoes --> Pagamento
+Midia <|-- Filme
+Midia <|-- Serie
+Serie *-- Episodio
+Biblioteca --> Midia
+Catalogo --> Midia
+Admin --> Catalogo
+@enduml
